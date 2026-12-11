@@ -2,11 +2,11 @@
 
 [package]
 name = "keyboard"
-version = "0.2.26"
+version = "0.2.27"
 authors = ["Nirklav <mrAnton911@gmail.com>"]
 edition = "2021"
 resolver = "2"
-rust-version = "1.82"
+rust-version = "1.95"
 
 [[bin]]
 name = "keyboard"
@@ -21,8 +21,8 @@ embassy = ["esp-idf-svc/embassy-sync", "esp-idf-svc/critical-section", "esp-idf-
 
 [dependencies]
 log = { version = "0.4", default-features = false }
-esp-idf-svc = { version = "0.52.1", features = ["critical-section", "embassy-time-driver", "embassy-sync"] }
-esp-idf-sys = { version = "0.37.2", default-features = false }
+esp-idf-svc = { version = "0.54.2", features = ["critical-section", "embassy-time-driver", "embassy-sync"] }
+esp-idf-sys = { version = "0.39.0", default-features = false }
 embedded-svc = "0.29"
 embedded-hal = "1.0.0"
 embedded-hal-0-2 = { package = "embedded-hal", version = "0.2.7" }
@@ -31,14 +31,14 @@ embassy-time = { version = "0.5", features = ["generic-queue-8"] }
 embedded-graphics = "0.8"
 ssd1306 = "0.8.1"
 anyhow = { version = "1.0", default-features = false }
-esp32-nimble = { version = "0.12" }
+esp32-nimble = "0.14.0"
 zerocopy = "0.8"
 zerocopy-derive = "0.8"
 postcard = { version = "1.1", default-features = false }
 protocol = { path = "../protocol", features = ["alloc"] }
 
 [build-dependencies]
-embuild = "0.33.0"
+embuild = "0.33.7"
 
 [profile.release]
 opt-level = "s"

@@ -7,7 +7,7 @@ set -e
 elf="$1"
 shift
 dir=$(dirname "$0")/..
-bootloader="$(dirname "$elf")/build/bootloader.bin"
+bootloader="$(dirname "$elf")/bootloader.bin"
 exec espflash flash --monitor \
     --partition-table "$dir/partitions.csv" \
     --bootloader "$bootloader" \

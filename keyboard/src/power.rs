@@ -259,9 +259,9 @@ fn configure_deep_sleep(irq_pins: &[&PinDriver<'static, Input>]) -> anyhow::Resu
             mask |= 1 << irq_pin.pin();
         }
         sys::gpio_deep_sleep_hold_en();
-        sys::esp!(sys::esp_deep_sleep_enable_gpio_wakeup(
+        sys::esp!(sys::esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown(
             mask,
-            sys::esp_deepsleep_gpio_wake_up_mode_t_ESP_GPIO_WAKEUP_GPIO_LOW,
+            sys::esp_sleep_gpio_wake_up_mode_t_ESP_GPIO_WAKEUP_GPIO_LOW,
         )).context("arm deep-sleep GPIO wake")?;
     }
     Ok(())
@@ -275,9 +275,12 @@ fn cancel_deep_sleep(irq_pins: &[&PinDriver<'static, Input>]) {
             if let Err(e) = sys::esp!(sys::gpio_hold_dis(pin)) {
                 error!("release deep-sleep hold for GPIO {}: {:?}", pin, e);
             }
-            if let Err(e) = sys::esp!(sys::gpio_deep_sleep_wakeup_disable(pin)) {
+            if let Err(e) = sys::esp!(sys::gpio_wakeup_disable_on_hp_periph_powerdown_sleep(pin)) {
                 error!("disarm deep-sleep wake for GPIO {}: {:?}", pin, e);
             }
+        }
+        if let Err(e) = sys::esp!(sys::esp_sleep_disable_wakeup_source(sys::esp_sleep_source_t_ESP_SLEEP_WAKEUP_GPIO)) {
+            error!("clear deep-sleep GPIO wake configuration: {:?}", e);
         }
     }
     if let Err(e) = prepare_light_sleep(irq_pins) {

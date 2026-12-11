@@ -5,7 +5,7 @@ target-dir = "../target"
 [target.riscv32imc-esp-espidf]
 linker = "ldproxy"
 runner = "sh scripts/flash.sh"
-rustflags = [ "--cfg",  "espidf_time64"] # Extending time_t for ESP IDF 5: https://github.com/esp-rs/rust/issues/110
+rustflags = ["--cfg", "espidf_time64", "--cfg", "espidf_picolibc"]
 
 [unstable]
 build-std = ["std", "panic_abort"]
@@ -15,9 +15,8 @@ build-std-features = []
 
 [env]
 MCU = "esp32c3"
-ESP_IDF_VERSION = "v5.5"
-# ESP-IDF and its tools are shared between several projects
-ESP_IDF_TOOLS_INSTALL_DIR = "custom:/home/anton/sources/rust/.embuild"
+ESP_IDF_VERSION = "tag:v6.1.1"
+ESP_IDF_TOOLS_INSTALL_DIR = "custom:../../.embuild"
 # embuild takes the parent of target-dir as the crate root (to find sdkconfig.defaults etc.),
 # but target-dir is shared with the other projects, so point it to this crate explicitly
 CARGO_WORKSPACE_DIR = { value = ".", relative = true }
